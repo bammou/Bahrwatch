@@ -1,0 +1,114 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0a3d62;
+  color: #222;
+  min-height: 100vh;
+}
+
+header {
+  background: #07294a;
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+header p  { font-size: 0.9rem; opacity: 0.7; }
+
+main {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Barre de recherche */
+.search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.search select {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+}
+
+.search button {
+  padding: 0.6rem 1.2rem;
+  background: white;
+  color: #0a3d62;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search button:hover { background: #d0eaf8; }
+
+/* Alerte sécurité */
+.alerte {
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  margin-bottom: 1.2rem;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.alerte.safe    { background: #d4edda; color: #155724; }
+.alerte.warning { background: #fff3cd; color: #856404; }
+.alerte.danger  { background: #f8d7da; color: #721c24; }
+
+/* Grille de métriques */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.card .icon  { font-size: 1.8rem; }
+.card .val   { font-size: 1.8rem; font-weight: bold; color: #0a3d62; }
+.card .label { font-size: 0.75rem; color: #666; margin-top: 4px; }
+
+/* Message d'erreur */
+.error {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+/* Texte port sélectionné */
+.source {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  color: rgba(255,255,255,0.5);
+  padding: 2rem;
+  font-size: 0.8rem;
+}
+
+footer a { color: rgba(255,255,255,0.7); }

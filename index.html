@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BahrWatch — Prévisions Marines</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>⚓ BahrWatch</h1>
+    <p>Prévisions marines pour les pêcheurs du Maroc</p>
+  </header>
+
+  <main>
+
+    <!-- Sélection du port -->
+    <div class="search">
+      <select id="portSelect">
+        <option value="34.03,-6.84,Rabat / Salé">Rabat / Salé</option>
+        <option value="33.59,-7.62,Casablanca">Casablanca</option>
+        <option value="35.78,-5.80,Tanger">Tanger</option>
+        <option value="35.17,-2.93,Nador">Nador</option>
+        <option value="30.42,-9.60,Agadir">Agadir</option>
+        <option value="32.30,-9.24,Safi">Safi</option>
+        <option value="33.25,-8.50,El Jadida">El Jadida</option>
+        <option value="29.35,-10.33,Sidi Ifni">Sidi Ifni</option>
+      </select>
+      <button onclick="fetchWeather()">Voir prévisions</button>
+    </div>
+
+    <!-- Message d'erreur -->
+    <div id="error" class="error" style="display:none;"></div>
+
+    <!-- Résultats (cachés au départ) -->
+    <div id="result" style="display:none;">
+
+      <!-- Alerte sécurité -->
+      <div id="alerte" class="alerte"></div>
+
+      <!-- Métriques -->
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🌊</div>
+          <div id="vague" class="val">--</div>
+          <div class="label">Hauteur des vagues</div>
+        </div>
+        <div class="card">
+          <div class="icon">⏱</div>
+          <div id="periode" class="val">--</div>
+          <div class="label">Période de houle</div>
+        </div>
+        <div class="card">
+          <div class="icon">💨</div>
+          <div id="vent" class="val">--</div>
+          <div class="label">Vitesse du vent</div>
+        </div>
+        <div class="card">
+          <div class="icon">🌬</div>
+          <div id="rafale" class="val">--</div>
+          <div class="label">Rafales</div>
+        </div>
+        <div class="card">
+          <div class="icon">🧭</div>
+          <div id="direction" class="val">--</div>
+          <div class="label">Direction du vent</div>
+        </div>
+        <div class="card">
+          <div class="icon">🌡</div>
+          <div id="temp" class="val">--</div>
+          <div class="label">Température mer</div>
+        </div>
+      </div>
+
+      <!-- Nom du port -->
+      <p class="source">📍 Port sélectionné : <strong id="nomPort"></strong></p>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Données : <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> — Projet Web Étudiant</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
