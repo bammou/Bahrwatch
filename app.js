@@ -23,20 +23,19 @@ async function fetchWeather() {
 
   try {
     // Envoyer les deux requêtes
-    const reponseMer  = await fetch(url);
-    const reponseVent = await fetch(urlVent);
+    const reponseMer = await fetch(url);
+
 
     // Convertir les réponses en objets JS
-    const mer  = await reponseMer.json();
-    const vent = await reponseVent.json();
 
+    const mer = await reponseMer.json();
     // Lire les valeurs reçues
     const vague     = mer.current.wave_height;
     const periode   = mer.current.wave_period;
     const tempMer   = mer.current.sea_surface_temperature;
-    const vitVent   = vent.current.wind_speed_10m;
-    const dirVent   = vent.current.wind_direction_10m;
-    const rafales   = vent.current.wind_gusts_10m;
+   const vitVent = 0;
+const dirVent = 0;
+const rafales = 0;
 
     // Afficher les valeurs dans la page
     document.getElementById('vague').textContent     = vague.toFixed(1) + ' m';
@@ -58,6 +57,7 @@ async function fetchWeather() {
       alerte.className   = 'alerte warning';
     } else {
       alerte.textContent = '🟢 Mer favorable — Bonnes conditions';
+      alerte.textContent = '🟢 Mer favorable — Bonnes conditions';
       alerte.className   = 'alerte safe';
     }
 
@@ -70,5 +70,9 @@ async function fetchWeather() {
     document.getElementById('error').textContent   = '⚠️ Impossible de charger les données. Vérifiez votre connexion.';
     document.getElementById('error').style.display = 'block';
   }
-
 }
+
+// Lier le bouton à la fonction
+document.getElementById('btnRecherche').addEventListener('click', fetchWeather);
+
+
