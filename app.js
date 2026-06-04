@@ -15,23 +15,28 @@ async function fetchWeather() {
             + '&current=wave_height,wave_period,sea_surface_temperature';
 
   // Appel à l'API vent (Open-Meteo)
-  
+  const urlVent = 'https://api.open-meteo.com/v1/forecast'
+                + '?latitude=' + lat
+                + '&longitude=' + lon
+                + '&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m'
+                + '&wind_speed_unit=kmh';
 
   try {
     // Envoyer les deux requêtes
-    const reponseMer = await fetch(url);
-
+    const reponseMer  = await fetch(url);
+    const reponseVent = await fetch(urlVent);
 
     // Convertir les réponses en objets JS
+    const mer  = await reponseMer.json();
+    const vent = await reponseVent.json();
 
-    const mer = await reponseMer.json();
     // Lire les valeurs reçues
     const vague     = mer.current.wave_height;
     const periode   = mer.current.wave_period;
     const tempMer   = mer.current.sea_surface_temperature;
-   const vitVent = 0;
-const dirVent = 0;
-const rafales = 0;
+    const vitVent   = vent.current.wind_speed_10m;
+    const dirVent   = vent.current.wind_direction_10m;
+    const rafales   = vent.current.wind_gusts_10m;
 
     // Afficher les valeurs dans la page
     document.getElementById('vague').textContent     = vague.toFixed(1) + ' m';
