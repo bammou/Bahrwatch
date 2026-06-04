@@ -15,11 +15,7 @@ async function fetchWeather() {
             + '&current=wave_height,wave_period,sea_surface_temperature';
 
   // Appel à l'API vent (Open-Meteo)
-  const urlVent = 'https://api.open-meteo.com/v1/forecast'
-                + '?latitude=' + lat
-                + '&longitude=' + lon
-                + '&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m'
-                + '&wind_speed_unit=kmh';
+  
 
   try {
     // Envoyer les deux requêtes
